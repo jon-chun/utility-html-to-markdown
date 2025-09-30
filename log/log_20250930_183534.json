@@ -1,0 +1,730 @@
+{
+  "started_at": "2025-09-30T18:35:34-04:00",
+  "config": {
+    "version": 1,
+    "globals": {
+      "website_depth_max": 3,
+      "output_dir": "outputs",
+      "logs_dir": "log",
+      "cache_dir": ".cache",
+      "user_agent": "web-html2md/1.1 (+you@example.com)",
+      "timeout_seconds": 20,
+      "request_delay_seconds": 0.5,
+      "max_pages_per_site": 1000,
+      "same_domain_only": true,
+      "respect_robots_txt": false,
+      "include_url_patterns": [],
+      "disallowed_url_patterns": [],
+      "markdown": {
+        "parser": "lxml",
+        "heading_style": "atx",
+        "list_indent_width": 2,
+        "preprocess_html": true,
+        "preprocessing_preset": "aggressive",
+        "whitespace_mode": "normalized",
+        "highlight_style": "double-equal",
+        "br_in_tables": false,
+        "stream_processing": false,
+        "wrap": false,
+        "wrap_width": 100
+      }
+    },
+    "targets": {
+      "pages": [],
+      "sites": [
+        "https://nikiforovall.blog/productivity/2025/06/13/claude-code-rules.html",
+        "https://www.chatprd.ai/resources/product-docs-and-prd-alternatives",
+        "https://www.chatprd.ai/resources/capabilities-of-ai-agents-product-management",
+        "https://www.chatprd.ai/resources/PRD-for-Claude-Code"
+      ]
+    }
+  },
+  "runs": [
+    {
+      "start_url": "https://nikiforovall.blog/productivity/2025/06/13/claude-code-rules.html",
+      "mode": "site",
+      "root_domain": "nikiforovall.blog",
+      "pages_processed": 0,
+      "pages_errors": 0,
+      "pages_skipped": 1,
+      "elapsed_seconds": 0.505,
+      "pages": [
+        {
+          "url": "https://nikiforovall.blog/productivity/2025/06/13/claude-code-rules.html",
+          "depth": 0,
+          "status": "skipped",
+          "http_status": null,
+          "content_bytes": null,
+          "md_bytes": null,
+          "output_path": null,
+          "elapsed_seconds": 0.0,
+          "error": {
+            "type": "cache",
+            "message": "output already exists"
+          },
+          "meta": null,
+          "cache_used": false
+        }
+      ]
+    },
+    {
+      "start_url": "https://www.chatprd.ai/resources/product-docs-and-prd-alternatives",
+      "mode": "site",
+      "root_domain": "www.chatprd.ai",
+      "pages_processed": 37,
+      "pages_errors": 0,
+      "pages_skipped": 0,
+      "elapsed_seconds": 36.013,
+      "pages": [
+        {
+          "url": "https://www.chatprd.ai/resources/product-docs-and-prd-alternatives",
+          "depth": 0,
+          "status": "ok",
+          "http_status": 200,
+          "content_bytes": 99502,
+          "md_bytes": 9335,
+          "output_path": "outputs/www-chatprd-ai/resources_product-docs-and-prd-alternatives.md",
+          "elapsed_seconds": 0.643,
+          "error": null,
+          "meta": {
+            "title": "Different forms of product documents & alternatives to PRDs | ChatPRD Resources",
+            "meta_description": "Each team need something different from their product documents. Product managers can choose what works best: from PRDs to no docs at all. What are your options?"
+          },
+          "cache_used": false
+        },
+        {
+          "url": "https://www.chatprd.ai/",
+          "depth": 1,
+          "status": "ok",
+          "http_status": 200,
+          "content_bytes": 116641,
+          "md_bytes": 6968,
+          "output_path": "outputs/www-chatprd-ai/index.md",
+          "elapsed_seconds": 0.132,
+          "error": null,
+          "meta": {
+            "title": "ChatPRD - The #1 AI Platform for Product Managers",
+            "meta_description": "ChatPRD is AI for product managers &amp; their teams. Write great product docs fast and become an elite PM."
+          },
+          "cache_used": false
+        },
+        {
+          "url": "https://www.chatprd.ai/reviews",
+          "depth": 1,
+          "status": "ok",
+          "http_status": 200,
+          "content_bytes": 512027,
+          "md_bytes": 17275,
+          "output_path": "outputs/www-chatprd-ai/reviews.md",
+          "elapsed_seconds": 0.337,
+          "error": null,
+          "meta": {
+            "title": "Reviews of ChatPRD ★★★★★",
+            "meta_description": "Real customer testimonials and expert reviews of ChatPRD, the AI platform for product managers."
+          },
+          "cache_used": false
+        },
+        {
+          "url": "https://www.chatprd.ai/pricing",
+          "depth": 1,
+          "status": "ok",
+          "http_status": 200,
+          "content_bytes": 69007,
+          "md_bytes": 3262,
+          "output_path": "outputs/www-chatprd-ai/pricing.md",
+          "elapsed_seconds": 0.117,
+          "error": null,
+          "meta": {
+            "title": "Pricing for Everyone",
+            "meta_description": "An on-demand Chief Product Officer that drafts and improves your PRDs, while coaching you to become an elite PM."
+          },
+          "cache_used": false
+        },
+        {
+          "url": "https://www.chatprd.ai/resources",
+          "depth": 1,
+          "status": "ok",
+          "http_status": 200,
+          "content_bytes": 72881,
+          "md_bytes": 4257,
+          "output_path": "outputs/www-chatprd-ai/resources.md",
+          "elapsed_seconds": 0.488,
+          "error": null,
+          "meta": {
+            "title": "Resources for Product Managers",
+            "meta_description": "Everything you need to know about becoming a great product manager in the age of AI."
+          },
+          "cache_used": false
+        },
+        {
+          "url": "https://www.chatprd.ai/resources/PRD-for-Claude-Code",
+          "depth": 1,
+          "status": "ok",
+          "http_status": 200,
+          "content_bytes": 106597,
+          "md_bytes": 10871,
+          "output_path": "outputs/www-chatprd-ai/resources_prd-for-claude-code.md",
+          "elapsed_seconds": 0.461,
+          "error": null,
+          "meta": {
+            "title": "Best Practices for Using PRDs with Claude Code | ChatPRD Resources",
+            "meta_description": "By giving Claude Code a well-structured PRD (or connecting it via ChatPRD’s MCP integration and guiding with a CLAUDE.md), you give the AI a source of truth about your product’s goals."
+          },
+          "cache_used": false
+        },
+        {
+          "url": "https://www.chatprd.ai/resources/capabilities-of-ai-agents-product-management",
+          "depth": 1,
+          "status": "ok",
+          "http_status": 200,
+          "content_bytes": 98331,
+          "md_bytes": 11441,
+          "output_path": "outputs/www-chatprd-ai/resources_capabilities-of-ai-agents-product-management.md",
+          "elapsed_seconds": 0.346,
+          "error": null,
+          "meta": {
+            "title": "Key Capabilities of an AI Product Management Agent | ChatPRD Resources",
+            "meta_description": "Now that we’ve laid out the role AI product manager agents will play in the future, let’s talk about what exactly an AI agent for product managers should be able to do. At a high level, it should serve as an extra pair of hands (and an extra brain!) across a PM’s core responsibilities."
+          },
+          "cache_used": false
+        },
+        {
+          "url": "https://www.chatprd.ai/resources/PRD-for-Cursor",
+          "depth": 1,
+          "status": "ok",
+          "http_status": 200,
+          "content_bytes": 167701,
+          "md_bytes": 37350,
+          "output_path": "outputs/www-chatprd-ai/resources_prd-for-cursor.md",
+          "elapsed_seconds": 0.537,
+          "error": null,
+          "meta": {
+            "title": "Best Practices for Using PRDs with Cursor | ChatPRD Resources",
+            "meta_description": "By feeding Cursor a well-structured PRD (or having it accessible in the project), you give the AI a source of truth about your product's goals."
+          },
+          "cache_used": false
+        },
+        {
+          "url": "https://www.chatprd.ai/templates/product-security-assessment-template",
+          "depth": 1,
+          "status": "ok",
+          "http_status": 200,
+          "content_bytes": 108908,
+          "md_bytes": 15791,
+          "output_path": "outputs/www-chatprd-ai/templates_product-security-assessment-template.md",
+          "elapsed_seconds": 0.363,
+          "error": null,
+          "meta": {
+            "title": "Product Security Assessment Template | ChatPRD",
+            "meta_description": "The Product Security Assessment Template offers a strategic and thorough approach to navigating the complex cybersecurity landscape in product management. Designed for product managers, security experts, and dedicated teams, it conducts a detailed examination of every aspect of your digital product to identify hidden vulnerabilities. Unlike standard checklists, this template provides an in-depth review to identify, evaluate, and mitigate potential security threats. Using this template ensures proactive security measures, safeguarding sensitive user data and instilling stakeholder confidence. It helps prevent critical setbacks and protects your company's reputation, making it essential for strengthening your product's security posture in today's digital environment."
+          },
+          "cache_used": false
+        },
+        {
+          "url": "https://www.chatprd.ai/templates/prd-product-requirement-document-template",
+          "depth": 1,
+          "status": "ok",
+          "http_status": 200,
+          "content_bytes": 111436,
+          "md_bytes": 12432,
+          "output_path": "outputs/www-chatprd-ai/templates_prd-product-requirement-document-template.md",
+          "elapsed_seconds": 0.304,
+          "error": null,
+          "meta": {
+            "title": "PRD (Product Requirement Document) Template | ChatPRD",
+            "meta_description": "Discover the ultimate tool to elevate your product management process. The PRD (Product Requirement Document) Template isn't just another document; it's a cornerstone for any Product Manager aiming for excellence. This essential document unifies stakeholder vision, enhances workflow, and sparks innovation. With organized sections, it reduces scope creep and miscommunication, ensuring team alignment for efficient product development."
+          },
+          "cache_used": false
+        },
+        {
+          "url": "https://www.chatprd.ai/templates/mvp-feature-list-template",
+          "depth": 1,
+          "status": "ok",
+          "http_status": 200,
+          "content_bytes": 89508,
+          "md_bytes": 10176,
+          "output_path": "outputs/www-chatprd-ai/templates_mvp-feature-list-template.md",
+          "elapsed_seconds": 0.334,
+          "error": null,
+          "meta": {
+            "title": "MVP Feature List Template | ChatPRD",
+            "meta_description": "The MVP Feature List Template is a robust tool designed to help product managers define and prioritize the essential features for a Minimum Viable Product (MVP). This template ensures your product aligns with user needs and avoids unnecessary features, fostering focus and efficiency in development. Use it to clarify your product vision, align your team, and drive value-driven product growth. Ultimately, it helps improve user satisfaction and business results."
+          },
+          "cache_used": false
+        },
+        {
+          "url": "https://www.chatprd.ai/templates/user-story-mapping-template",
+          "depth": 1,
+          "status": "ok",
+          "http_status": 200,
+          "content_bytes": 80667,
+          "md_bytes": 6542,
+          "output_path": "outputs/www-chatprd-ai/templates_user-story-mapping-template.md",
+          "elapsed_seconds": 0.351,
+          "error": null,
+          "meta": {
+            "title": "User Story Mapping Template | ChatPRD",
+            "meta_description": "The User Story Mapping Template is a fundamental tool for effective product management. It enables product teams to strategically visualize user journeys, prioritize features, and focus on user satisfaction. This template fosters collaboration by creating an inclusive team environment where ideas can be shared and refined. Beyond a simple diagram, it offers strategic insights into user needs, bridging the gap between desired outcomes and actual deliverables. Ultimately, it ensures a shared understanding across the team, promoting clarity and unity of purpose."
+          },
+          "cache_used": false
+        },
+        {
+          "url": "https://www.chatprd.ai/templates/feature-request-document-template",
+          "depth": 1,
+          "status": "ok",
+          "http_status": 200,
+          "content_bytes": 86232,
+          "md_bytes": 7739,
+          "output_path": "outputs/www-chatprd-ai/templates_feature-request-document-template.md",
+          "elapsed_seconds": 0.366,
+          "error": null,
+          "meta": {
+            "title": "Feature Request Document Template | ChatPRD",
+            "meta_description": "The Feature Request Document Template is key to any product management workflow. It captures, organizes, and prioritizes new feature requests from users, stakeholders, or internal teams. This template enhances transparency and reduces miscommunication, keeping everyone aligned on goals and expectations. By meticulously documenting each request, it ensures alignment with the product's vision, leading to successful releases that resonate with users."
+          },
+          "cache_used": false
+        },
+        {
+          "url": "https://www.chatprd.ai/templates/go-to-market-strategy-template",
+          "depth": 1,
+          "status": "ok",
+          "http_status": 200,
+          "content_bytes": 97989,
+          "md_bytes": 11561,
+          "output_path": "outputs/www-chatprd-ai/templates_go-to-market-strategy-template.md",
+          "elapsed_seconds": 0.147,
+          "error": null,
+          "meta": {
+            "title": "Go-to-Market Strategy Template | ChatPRD",
+            "meta_description": "Our Go-to-Market (GTM) Strategy template is a comprehensive guide tailored for product managers. It provides a robust roadmap for a successful product launch and market penetration. Use this template to deeply understand your target market, articulate your product's value proposition, and plan strategic pricing models. It also helps you outline detailed promotion and distribution plans. This template fosters transparency and organization, ensuring every element is aligned with business objectives."
+          },
+          "cache_used": false
+        },
+        {
+          "url": "https://www.chatprd.ai/templates/design-spec-template",
+          "depth": 1,
+          "status": "ok",
+          "http_status": 200,
+          "content_bytes": 85809,
+          "md_bytes": 8029,
+          "output_path": "outputs/www-chatprd-ai/templates_design-spec-template.md",
+          "elapsed_seconds": 0.469,
+          "error": null,
+          "meta": {
+            "title": "Design Spec Template | ChatPRD",
+            "meta_description": "Our Design Spec Template focuses on crafting exceptional user experiences. It lays out the design objectives, steps to achieve a seamless UX, and metrics to measure success. This template ensures consistent design documentation, enhances team communication, and aligns stakeholders on key design goals. The result? Streamlined workflow and improved user satisfaction."
+          },
+          "cache_used": false
+        },
+        {
+          "url": "https://www.chatprd.ai/templates/accessibility-compliance-checklist-template",
+          "depth": 1,
+          "status": "ok",
+          "http_status": 200,
+          "content_bytes": 90222,
+          "md_bytes": 9335,
+          "output_path": "outputs/www-chatprd-ai/templates_accessibility-compliance-checklist-template.md",
+          "elapsed_seconds": 0.353,
+          "error": null,
+          "meta": {
+            "title": "Accessibility Compliance Checklist Template | ChatPRD",
+            "meta_description": "Our 'Accessibility Compliance Checklist Template' is an indispensable tool designed for product managers committed to enhancing inclusivity in product design. Equipped with a variety of qualifying parameters and benchmark validations, this template serves as an efficient roadmap to ensure products are universally accessible and compliant with regulatory standards. It provides a structured approach to improving user experience for diverse demographics, while also protecting against non-compliance risks. Beyond legal obligations, this template underscores your brand’s dedication to inclusivity, empowering you to build products that cater to all users."
+          },
+          "cache_used": false
+        },
+        {
+          "url": "https://www.chatprd.ai/templates/release-plan-template",
+          "depth": 1,
+          "status": "ok",
+          "http_status": 200,
+          "content_bytes": 110668,
+          "md_bytes": 10525,
+          "output_path": "outputs/www-chatprd-ai/templates_release-plan-template.md",
+          "elapsed_seconds": 0.27,
+          "error": null,
+          "meta": {
+            "title": "Release Plan Template | ChatPRD",
+            "meta_description": "The Release Plan Template provides a structured framework for documenting the strategy and progress of a product or feature release. This comprehensive tool details deliverables, timelines, responsibilities, resources, and risk mitigation strategies. It ensures seamless, predictable releases and enhances communication, alignment, and stakeholder management."
+          },
+          "cache_used": false
+        },
+        {
+          "url": "https://www.chatprd.ai/templates/competitive-analysis-report-template",
+          "depth": 1,
+          "status": "ok",
+          "http_status": 200,
+          "content_bytes": 83337,
+          "md_bytes": 7452,
+          "output_path": "outputs/www-chatprd-ai/templates_competitive-analysis-report-template.md",
+          "elapsed_seconds": 0.306,
+          "error": null,
+          "meta": {
+            "title": "Competitive Analysis Report Template | ChatPRD",
+            "meta_description": "This Competitive Analysis Report Template equips product managers with the necessary tools to gain a comprehensive understanding of their competitive landscape. By examining competitors' strengths, weaknesses, opportunities, and threats, this template enables informed decision-making and proactive strategic planning. Use this template to pinpoint competitive advantages, mitigate risks, and refine your product strategy for long-term success."
+          },
+          "cache_used": false
+        },
+        {
+          "url": "https://www.chatprd.ai/templates/customer-journey-map-template",
+          "depth": 1,
+          "status": "ok",
+          "http_status": 200,
+          "content_bytes": 94542,
+          "md_bytes": 10607,
+          "output_path": "outputs/www-chatprd-ai/templates_customer-journey-map-template.md",
+          "elapsed_seconds": 0.255,
+          "error": null,
+          "meta": {
+            "title": "Customer Journey Map Template | ChatPRD",
+            "meta_description": "The Customer Journey Map (CJM) template enables product managers to comprehensively visualize and analyze the user's experience with a product or service from first contact through to post-purchase. By identifying critical touchpoints, key interactions, and emotional phases, it aids in recognizing pain points and opportunities for improvement. The CJM fosters a deep, customer-centric perspective, supporting data-driven decisions for product enhancements and customer satisfaction."
+          },
+          "cache_used": false
+        },
+        {
+          "url": "https://www.chatprd.ai/templates/usability-test-plan-template",
+          "depth": 1,
+          "status": "ok",
+          "http_status": 200,
+          "content_bytes": 88425,
+          "md_bytes": 9019,
+          "output_path": "outputs/www-chatprd-ai/templates_usability-test-plan-template.md",
+          "elapsed_seconds": 0.343,
+          "error": null,
+          "meta": {
+            "title": "Usability Test Plan Template | ChatPRD",
+            "meta_description": "The Usability Test Plan Template streamlines the process for product managers to systematically plan, conduct, and analyze usability tests. This template provides a comprehensive framework that ensures a thorough approach to testing user-friendliness, efficiency, and overall usability. By offering a consistent methodology, it helps to identify and rectify potential issues, driving user satisfaction and product success. Utilize this template to enhance your testing process, uncover valuable insights, and make informed product improvements."
+          },
+          "cache_used": false
+        },
+        {
+          "url": "https://www.chatprd.ai/templates/api-documentation-template",
+          "depth": 1,
+          "status": "ok",
+          "http_status": 200,
+          "content_bytes": 88456,
+          "md_bytes": 7911,
+          "output_path": "outputs/www-chatprd-ai/templates_api-documentation-template.md",
+          "elapsed_seconds": 0.311,
+          "error": null,
+          "meta": {
+            "title": "API Documentation Template | ChatPRD",
+            "meta_description": "This API Documentation Template streamlines the process of creating detailed and intuitive API documentation. The template emphasizes industry best practices and a consistent structure, enabling product managers to communicate efficiently with both technical and non-technical stakeholders. This fosters a deeper understanding and enhances the usability of your API, ensuring it can be effectively adopted and utilized."
+          },
+          "cache_used": false
+        },
+        {
+          "url": "https://www.chatprd.ai/templates/product-backlog-template",
+          "depth": 1,
+          "status": "ok",
+          "http_status": 200,
+          "content_bytes": 87055,
+          "md_bytes": 7969,
+          "output_path": "outputs/www-chatprd-ai/templates_product-backlog-template.md",
+          "elapsed_seconds": 0.318,
+          "error": null,
+          "meta": {
+            "title": "Product Backlog Template | ChatPRD",
+            "meta_description": "A Product Backlog template is a prioritized list of tasks for development that exists and evolves over the lifetime of a product. It aligns all stakeholders on the product goals, allows for improvement in product planning, and ensures the team focuses on tasks that provide the most customer value."
+          },
+          "cache_used": false
+        },
+        {
+          "url": "https://www.chatprd.ai/templates/product-roadmap-template",
+          "depth": 1,
+          "status": "ok",
+          "http_status": 200,
+          "content_bytes": 96059,
+          "md_bytes": 10245,
+          "output_path": "outputs/www-chatprd-ai/templates_product-roadmap-template.md",
+          "elapsed_seconds": 0.29,
+          "error": null,
+          "meta": {
+            "title": "Product Roadmap Template | ChatPRD",
+            "meta_description": "The Product Roadmap Template is a strategic tool that outlines a detailed, time-bound plan for product development. This template ensures all stakeholders align with the common vision, coordinating resources for efficient delivery of customer-focused products. Use this to clearly communicate your product strategy, prioritize features, and track milestones for successful product outcomes."
+          },
+          "cache_used": false
+        },
+        {
+          "url": "https://www.chatprd.ai/templates/technical-design-document-template",
+          "depth": 1,
+          "status": "ok",
+          "http_status": 200,
+          "content_bytes": 97520,
+          "md_bytes": 9577,
+          "output_path": "outputs/www-chatprd-ai/templates_technical-design-document-template.md",
+          "elapsed_seconds": 0.266,
+          "error": null,
+          "meta": {
+            "title": "Technical Design Document Template | ChatPRD",
+            "meta_description": "Our Technical Design Document Template provides software engineers with a structured framework for creating detailed design documents. It standardizes documentation for clarity and consistency, fostering smooth collaboration among team members. This uniform approach enhances understanding and execution, improving efficiency and speeding up the product development lifecycle."
+          },
+          "cache_used": false
+        },
+        {
+          "url": "https://www.chatprd.ai/templates/bug-report-template",
+          "depth": 1,
+          "status": "ok",
+          "http_status": 200,
+          "content_bytes": 78775,
+          "md_bytes": 6329,
+          "output_path": "outputs/www-chatprd-ai/templates_bug-report-template.md",
+          "elapsed_seconds": 0.283,
+          "error": null,
+          "meta": {
+            "title": "Bug Report Template | ChatPRD",
+            "meta_description": "The Bug Report Template is an essential tool for documenting software bugs in a structured and precise manner. It ensures all pertinent details are accurately captured, enabling the development team to understand and address issues swiftly. This template enhances cross-functional communication and aids in efficient problem resolution."
+          },
+          "cache_used": false
+        },
+        {
+          "url": "https://www.chatprd.ai/templates/stakeholder-presentation-deck-template",
+          "depth": 1,
+          "status": "ok",
+          "http_status": 200,
+          "content_bytes": 82280,
+          "md_bytes": 7299,
+          "output_path": "outputs/www-chatprd-ai/templates_stakeholder-presentation-deck-template.md",
+          "elapsed_seconds": 0.257,
+          "error": null,
+          "meta": {
+            "title": "Stakeholder Presentation Deck Template | ChatPRD",
+            "meta_description": "The Stakeholder Presentation Deck Template is designed to streamline communication with stakeholders. It provides a clear structure for presenting product updates, key milestones, challenges, and future strategies. This template ensures that all stakeholder communications are clear, aligned, and highly informative. By using this template, you can maintain consistency, enhance understanding, and foster stronger alignment among stakeholders, enabling more effective decision-making."
+          },
+          "cache_used": false
+        },
+        {
+          "url": "https://www.chatprd.ai/templates/product-strategy-template",
+          "depth": 1,
+          "status": "ok",
+          "http_status": 200,
+          "content_bytes": 89752,
+          "md_bytes": 7792,
+          "output_path": "outputs/www-chatprd-ai/templates_product-strategy-template.md",
+          "elapsed_seconds": 0.297,
+          "error": null,
+          "meta": {
+            "title": "Product Strategy Template | ChatPRD",
+            "meta_description": "Our Product Strategy Template guides product managers in shaping and sharing a clear product vision and goals. It outlines actionable steps to align teams and drive results. This template fosters transparency, ensures consistency, and optimizes resource use. It helps teams focus on strategic priorities, leading to significant business outcomes and keeping everyone on the same page."
+          },
+          "cache_used": false
+        },
+        {
+          "url": "https://www.chatprd.ai/templates/kpi-dashboard-template",
+          "depth": 1,
+          "status": "ok",
+          "http_status": 200,
+          "content_bytes": 83308,
+          "md_bytes": 7324,
+          "output_path": "outputs/www-chatprd-ai/templates_kpi-dashboard-template.md",
+          "elapsed_seconds": 0.262,
+          "error": null,
+          "meta": {
+            "title": "KPI Dashboard Template | ChatPRD",
+            "meta_description": "The KPI Dashboard Template is meticulously designed to facilitate the tracking, analysis, and communication of your product's key performance indicators (KPIs). By consolidating critical metrics into a single, intuitive interface, this template supports strategic decision-making and enables rapid, data-driven insights. It offers benefits such as enhanced tracking efficiency, goal-oriented decision making, and transparent communication of product performance trends across various stakeholders."
+          },
+          "cache_used": false
+        },
+        {
+          "url": "https://www.chatprd.ai/templates/product-launch-checklist-template",
+          "depth": 1,
+          "status": "ok",
+          "http_status": 200,
+          "content_bytes": 77442,
+          "md_bytes": 6484,
+          "output_path": "outputs/www-chatprd-ai/templates_product-launch-checklist-template.md",
+          "elapsed_seconds": 0.282,
+          "error": null,
+          "meta": {
+            "title": "Product Launch Checklist Template | ChatPRD",
+            "meta_description": "The Product Launch Checklist Template is an essential tool for product managers aiming to execute flawless launches. This comprehensive, step-by-step guide ensures no critical task goes overlooked, significantly increasing efficiency and mitigating risks. Organized into clear, sequential sections, this template covers all stages of a product launch, from initial concept to post-launch analysis, enabling a holistic and organized approach to bringing products to market successfully."
+          },
+          "cache_used": false
+        },
+        {
+          "url": "https://www.chatprd.ai/templates/beta-testing-feedback-form-template",
+          "depth": 1,
+          "status": "ok",
+          "http_status": 200,
+          "content_bytes": 92067,
+          "md_bytes": 8205,
+          "output_path": "outputs/www-chatprd-ai/templates_beta-testing-feedback-form-template.md",
+          "elapsed_seconds": 0.489,
+          "error": null,
+          "meta": {
+            "title": "Beta Testing Feedback Form Template | ChatPRD",
+            "meta_description": "A Beta Testing Feedback Form template is an essential tool for product managers to systematically gather and analyze feedback from beta testers during the product testing phase. It aids in capturing key insights, tracking reported bugs, and identifying unmet needs. Implementing this template can significantly improve the final product by ensuring it meets user expectations and market demands."
+          },
+          "cache_used": false
+        },
+        {
+          "url": "https://www.chatprd.ai/templates/customer-feedback-form-template",
+          "depth": 1,
+          "status": "ok",
+          "http_status": 200,
+          "content_bytes": 86315,
+          "md_bytes": 7962,
+          "output_path": "outputs/www-chatprd-ai/templates_customer-feedback-form-template.md",
+          "elapsed_seconds": 0.42,
+          "error": null,
+          "meta": {
+            "title": "Customer Feedback Form Template | ChatPRD",
+            "meta_description": "This Customer Feedback Form template enables product managers to capture and analyze valuable customer feedback. By systematically collecting insights on user preferences, challenges, and suggestions, it informs strategic decisions. Using this template will help refine the product, elevate customer satisfaction, and drive continuous improvement in product quality."
+          },
+          "cache_used": false
+        },
+        {
+          "url": "https://www.chatprd.ai/templates/issue-tracker-template",
+          "depth": 1,
+          "status": "ok",
+          "http_status": 200,
+          "content_bytes": 93170,
+          "md_bytes": 9888,
+          "output_path": "outputs/www-chatprd-ai/templates_issue-tracker-template.md",
+          "elapsed_seconds": 0.409,
+          "error": null,
+          "meta": {
+            "title": "Issue Tracker Template | ChatPRD",
+            "meta_description": "The Issue Tracker template empowers product managers to meticulously track, manage, and swiftly resolve product issues. It provides a structured approach to organizing identified issues, assigning priorities, and detailing resolution steps. This template not only records updates on fixes but also streamlines the entire process, facilitating efficient and timely resolution of product challenges."
+          },
+          "cache_used": false
+        },
+        {
+          "url": "https://www.chatprd.ai/about-us",
+          "depth": 1,
+          "status": "ok",
+          "http_status": 200,
+          "content_bytes": 60185,
+          "md_bytes": 1155,
+          "output_path": "outputs/www-chatprd-ai/about-us.md",
+          "elapsed_seconds": 0.289,
+          "error": null,
+          "meta": {
+            "title": "About the ChatPRD team",
+            "meta_description": "An on-demand Chief Product Officer that drafts and improves your PRDs, while coaching you to become an elite PM."
+          },
+          "cache_used": false
+        },
+        {
+          "url": "https://www.chatprd.ai/blog",
+          "depth": 1,
+          "status": "ok",
+          "http_status": 200,
+          "content_bytes": 281936,
+          "md_bytes": 17047,
+          "output_path": "outputs/www-chatprd-ai/blog.md",
+          "elapsed_seconds": 0.469,
+          "error": null,
+          "meta": {
+            "title": "ChatPRD Blog",
+            "meta_description": "The latest from the ChatPRD team"
+          },
+          "cache_used": false
+        },
+        {
+          "url": "https://www.chatprd.ai/templates",
+          "depth": 1,
+          "status": "ok",
+          "http_status": 200,
+          "content_bytes": 83805,
+          "md_bytes": 13328,
+          "output_path": "outputs/www-chatprd-ai/templates.md",
+          "elapsed_seconds": 0.102,
+          "error": null,
+          "meta": {
+            "title": "ChatPRD Templates",
+            "meta_description": "Explore all available templates on ChatPRD"
+          },
+          "cache_used": false
+        },
+        {
+          "url": "https://www.chatprd.ai/resources/ai-agents-product-management-integrations-tools",
+          "depth": 2,
+          "status": "ok",
+          "http_status": 200,
+          "content_bytes": 86753,
+          "md_bytes": 7824,
+          "output_path": "outputs/www-chatprd-ai/resources_ai-agents-product-management-integrations-tools.md",
+          "elapsed_seconds": 0.463,
+          "error": null,
+          "meta": {
+            "title": "Integrating AI agents with Existing Product Management Tools and Workflows | ChatPRD Resources",
+            "meta_description": "For an AI agent to be truly transformative, it must seamlessly integrate into the product manager’s existing toolkit and daily workflow."
+          },
+          "cache_used": false
+        },
+        {
+          "url": "https://www.chatprd.ai/resources/what-is-a-prd",
+          "depth": 2,
+          "status": "ok",
+          "http_status": 200,
+          "content_bytes": 90163,
+          "md_bytes": 8803,
+          "output_path": "outputs/www-chatprd-ai/resources_what-is-a-prd.md",
+          "elapsed_seconds": 0.341,
+          "error": null,
+          "meta": {
+            "title": "What is a product requirements document (PRD)? | ChatPRD Resources",
+            "meta_description": "What is a Product Requirements Document (PRD) and why is it so important to product managers?"
+          },
+          "cache_used": false
+        }
+      ]
+    },
+    {
+      "start_url": "https://www.chatprd.ai/resources/capabilities-of-ai-agents-product-management",
+      "mode": "site",
+      "root_domain": "www.chatprd.ai",
+      "pages_processed": 0,
+      "pages_errors": 0,
+      "pages_skipped": 1,
+      "elapsed_seconds": 0.504,
+      "pages": [
+        {
+          "url": "https://www.chatprd.ai/resources/capabilities-of-ai-agents-product-management",
+          "depth": 0,
+          "status": "skipped",
+          "http_status": null,
+          "content_bytes": null,
+          "md_bytes": null,
+          "output_path": null,
+          "elapsed_seconds": 0.0,
+          "error": {
+            "type": "cache",
+            "message": "output already exists"
+          },
+          "meta": null,
+          "cache_used": false
+        }
+      ]
+    },
+    {
+      "start_url": "https://www.chatprd.ai/resources/PRD-for-Claude-Code",
+      "mode": "site",
+      "root_domain": "www.chatprd.ai",
+      "pages_processed": 0,
+      "pages_errors": 0,
+      "pages_skipped": 1,
+      "elapsed_seconds": 0.505,
+      "pages": [
+        {
+          "url": "https://www.chatprd.ai/resources/PRD-for-Claude-Code",
+          "depth": 0,
+          "status": "skipped",
+          "http_status": null,
+          "content_bytes": null,
+          "md_bytes": null,
+          "output_path": null,
+          "elapsed_seconds": 0.0,
+          "error": {
+            "type": "cache",
+            "message": "output already exists"
+          },
+          "meta": null,
+          "cache_used": false
+        }
+      ]
+    }
+  ],
+  "finished_at": "2025-09-30T18:36:12-04:00",
+  "total_elapsed_seconds": 37.528
+}

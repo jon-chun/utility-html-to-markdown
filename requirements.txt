@@ -1,0 +1,4 @@
+requests>=2.31
+pyyaml>=6.0.1
+beautifulsoup4>=4.12.2
+html-to-markdown[lxml]>=0.1.0
