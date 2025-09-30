@@ -1,0 +1,427 @@
+{
+  "started_at": "2025-09-30T19:24:56-04:00",
+  "config": {
+    "version": 1,
+    "globals": {
+      "website_depth_max": 3,
+      "output_dir": "outputs",
+      "logs_dir": "log",
+      "cache_dir": ".cache",
+      "user_agent": "web-html2md/1.2 (+you@example.com)",
+      "timeout_seconds": 20,
+      "request_delay_seconds": 0.5,
+      "max_pages_per_site": 1000,
+      "same_domain_only": true,
+      "respect_robots_txt": false,
+      "include_url_patterns": [],
+      "disallowed_url_patterns": [],
+      "markdown": {
+        "parser": "lxml",
+        "heading_style": "atx",
+        "list_indent_width": 2,
+        "preprocess_html": true,
+        "preprocessing_preset": "aggressive",
+        "whitespace_mode": "normalized",
+        "highlight_style": "double-equal",
+        "br_in_tables": false,
+        "stream_processing": false,
+        "wrap": false,
+        "wrap_width": 100
+      }
+    },
+    "targets": {
+      "pages": [],
+      "sites": [
+        {
+          "url": "https://nikiforovall.blog/productivity/2025/06/13/claude-code-rules.html",
+          "website_depth_max": null
+        },
+        {
+          "url": "https://www.chatprd.ai/resources/product-docs-and-prd-alternatives",
+          "website_depth_max": null
+        },
+        {
+          "url": "https://www.chatprd.ai/resources/capabilities-of-ai-agents-product-management",
+          "website_depth_max": null
+        },
+        {
+          "url": "https://www.chatprd.ai/resources/PRD-for-Claude-Code",
+          "website_depth_max": null
+        },
+        {
+          "url": "https://medium.com/@takafumi.endo/prompt-requirements-document-prd-a-new-concept-for-the-vibe-coding-era-0fb7bf",
+          "website_depth_max": 1
+        },
+        {
+          "url": "https://www.siddharthbharath.com/claude-code-the-complete-guide/",
+          "website_depth_max": null
+        },
+        {
+          "url": "https://makerkit.dev/blog/tutorials/claude-code-best-practices",
+          "website_depth_max": null
+        },
+        {
+          "url": "From Discovery to PRD: How AI Transformed Our Requirements Process",
+          "website_depth_max": null
+        },
+        {
+          "url": "https://10xdevelopers.dev/structured/",
+          "website_depth_max": null
+        },
+        {
+          "url": "https://ddev.com/blog/claude-code-ai-pr-for-ddev-contributor-training/",
+          "website_depth_max": null
+        },
+        {
+          "url": "https://www.anthropic.com/news/how-anthropic-teams-use-claude-code",
+          "website_depth_max": 1
+        },
+        {
+          "url": "https://minusx.ai/blog/decoding-claude-code/#appendix",
+          "website_depth_max": null
+        }
+      ]
+    }
+  },
+  "runs": [
+    {
+      "start_url": "https://nikiforovall.blog/productivity/2025/06/13/claude-code-rules.html",
+      "mode": "site",
+      "root_domain": "nikiforovall.blog",
+      "effective_depth": 3,
+      "pages_processed": 0,
+      "pages_errors": 0,
+      "pages_skipped": 1,
+      "elapsed_seconds": 0.505,
+      "pages": [
+        {
+          "url": "https://nikiforovall.blog/productivity/2025/06/13/claude-code-rules.html",
+          "depth": 0,
+          "status": "skipped",
+          "http_status": null,
+          "content_bytes": null,
+          "md_bytes": null,
+          "output_path": null,
+          "elapsed_seconds": 0.0,
+          "error": {
+            "type": "cache",
+            "message": "output already exists"
+          },
+          "meta": null,
+          "cache_used": false
+        }
+      ]
+    },
+    {
+      "start_url": "https://www.chatprd.ai/resources/product-docs-and-prd-alternatives",
+      "mode": "site",
+      "root_domain": "www.chatprd.ai",
+      "effective_depth": 3,
+      "pages_processed": 0,
+      "pages_errors": 0,
+      "pages_skipped": 1,
+      "elapsed_seconds": 0.505,
+      "pages": [
+        {
+          "url": "https://www.chatprd.ai/resources/product-docs-and-prd-alternatives",
+          "depth": 0,
+          "status": "skipped",
+          "http_status": null,
+          "content_bytes": null,
+          "md_bytes": null,
+          "output_path": null,
+          "elapsed_seconds": 0.0,
+          "error": {
+            "type": "cache",
+            "message": "output already exists"
+          },
+          "meta": null,
+          "cache_used": false
+        }
+      ]
+    },
+    {
+      "start_url": "https://www.chatprd.ai/resources/capabilities-of-ai-agents-product-management",
+      "mode": "site",
+      "root_domain": "www.chatprd.ai",
+      "effective_depth": 3,
+      "pages_processed": 0,
+      "pages_errors": 0,
+      "pages_skipped": 1,
+      "elapsed_seconds": 0.506,
+      "pages": [
+        {
+          "url": "https://www.chatprd.ai/resources/capabilities-of-ai-agents-product-management",
+          "depth": 0,
+          "status": "skipped",
+          "http_status": null,
+          "content_bytes": null,
+          "md_bytes": null,
+          "output_path": null,
+          "elapsed_seconds": 0.0,
+          "error": {
+            "type": "cache",
+            "message": "output already exists"
+          },
+          "meta": null,
+          "cache_used": false
+        }
+      ]
+    },
+    {
+      "start_url": "https://www.chatprd.ai/resources/PRD-for-Claude-Code",
+      "mode": "site",
+      "root_domain": "www.chatprd.ai",
+      "effective_depth": 3,
+      "pages_processed": 0,
+      "pages_errors": 0,
+      "pages_skipped": 1,
+      "elapsed_seconds": 0.505,
+      "pages": [
+        {
+          "url": "https://www.chatprd.ai/resources/PRD-for-Claude-Code",
+          "depth": 0,
+          "status": "skipped",
+          "http_status": null,
+          "content_bytes": null,
+          "md_bytes": null,
+          "output_path": null,
+          "elapsed_seconds": 0.0,
+          "error": {
+            "type": "cache",
+            "message": "output already exists"
+          },
+          "meta": null,
+          "cache_used": false
+        }
+      ]
+    },
+    {
+      "start_url": "https://medium.com/@takafumi.endo/prompt-requirements-document-prd-a-new-concept-for-the-vibe-coding-era-0fb7bf",
+      "mode": "site",
+      "root_domain": "medium.com",
+      "effective_depth": 1,
+      "pages_processed": 0,
+      "pages_errors": 0,
+      "pages_skipped": 1,
+      "elapsed_seconds": 0.505,
+      "pages": [
+        {
+          "url": "https://medium.com/@takafumi.endo/prompt-requirements-document-prd-a-new-concept-for-the-vibe-coding-era-0fb7bf",
+          "depth": 0,
+          "status": "skipped",
+          "http_status": null,
+          "content_bytes": null,
+          "md_bytes": null,
+          "output_path": null,
+          "elapsed_seconds": 0.0,
+          "error": {
+            "type": "cache",
+            "message": "output already exists"
+          },
+          "meta": null,
+          "cache_used": false
+        }
+      ]
+    },
+    {
+      "start_url": "https://www.siddharthbharath.com/claude-code-the-complete-guide/",
+      "mode": "site",
+      "root_domain": "www.siddharthbharath.com",
+      "effective_depth": 3,
+      "pages_processed": 0,
+      "pages_errors": 0,
+      "pages_skipped": 1,
+      "elapsed_seconds": 0.505,
+      "pages": [
+        {
+          "url": "https://www.siddharthbharath.com/claude-code-the-complete-guide/",
+          "depth": 0,
+          "status": "skipped",
+          "http_status": null,
+          "content_bytes": null,
+          "md_bytes": null,
+          "output_path": null,
+          "elapsed_seconds": 0.0,
+          "error": {
+            "type": "cache",
+            "message": "output already exists"
+          },
+          "meta": null,
+          "cache_used": false
+        }
+      ]
+    },
+    {
+      "start_url": "https://makerkit.dev/blog/tutorials/claude-code-best-practices",
+      "mode": "site",
+      "root_domain": "makerkit.dev",
+      "effective_depth": 3,
+      "pages_processed": 0,
+      "pages_errors": 0,
+      "pages_skipped": 1,
+      "elapsed_seconds": 0.501,
+      "pages": [
+        {
+          "url": "https://makerkit.dev/blog/tutorials/claude-code-best-practices",
+          "depth": 0,
+          "status": "skipped",
+          "http_status": null,
+          "content_bytes": null,
+          "md_bytes": null,
+          "output_path": null,
+          "elapsed_seconds": 0.0,
+          "error": {
+            "type": "cache",
+            "message": "output already exists"
+          },
+          "meta": null,
+          "cache_used": false
+        }
+      ]
+    },
+    {
+      "start_url": "From Discovery to PRD: How AI Transformed Our Requirements Process",
+      "mode": "site",
+      "root_domain": "",
+      "effective_depth": 3,
+      "pages_processed": 0,
+      "pages_errors": 1,
+      "pages_skipped": 0,
+      "elapsed_seconds": 3.521,
+      "pages": [
+        {
+          "url": "From Discovery to PRD: How AI Transformed Our Requirements Process",
+          "depth": 0,
+          "status": "error",
+          "http_status": null,
+          "content_bytes": null,
+          "md_bytes": null,
+          "output_path": null,
+          "elapsed_seconds": 3.016,
+          "error": {
+            "type": "network",
+            "message": "No connection adapters were found for 'From Discovery to PRD: How AI Transformed Our Requirements Process'",
+            "traceback": "NoneType: None\n"
+          },
+          "meta": null,
+          "cache_used": false
+        }
+      ]
+    },
+    {
+      "start_url": "https://10xdevelopers.dev/structured/",
+      "mode": "site",
+      "root_domain": "10xdevelopers.dev",
+      "effective_depth": 3,
+      "pages_processed": 0,
+      "pages_errors": 0,
+      "pages_skipped": 1,
+      "elapsed_seconds": 0.504,
+      "pages": [
+        {
+          "url": "https://10xdevelopers.dev/structured/",
+          "depth": 0,
+          "status": "skipped",
+          "http_status": null,
+          "content_bytes": null,
+          "md_bytes": null,
+          "output_path": null,
+          "elapsed_seconds": 0.0,
+          "error": {
+            "type": "cache",
+            "message": "output already exists"
+          },
+          "meta": null,
+          "cache_used": false
+        }
+      ]
+    },
+    {
+      "start_url": "https://ddev.com/blog/claude-code-ai-pr-for-ddev-contributor-training/",
+      "mode": "site",
+      "root_domain": "ddev.com",
+      "effective_depth": 3,
+      "pages_processed": 0,
+      "pages_errors": 0,
+      "pages_skipped": 1,
+      "elapsed_seconds": 0.505,
+      "pages": [
+        {
+          "url": "https://ddev.com/blog/claude-code-ai-pr-for-ddev-contributor-training/",
+          "depth": 0,
+          "status": "skipped",
+          "http_status": null,
+          "content_bytes": null,
+          "md_bytes": null,
+          "output_path": null,
+          "elapsed_seconds": 0.0,
+          "error": {
+            "type": "cache",
+            "message": "output already exists"
+          },
+          "meta": null,
+          "cache_used": false
+        }
+      ]
+    },
+    {
+      "start_url": "https://www.anthropic.com/news/how-anthropic-teams-use-claude-code",
+      "mode": "site",
+      "root_domain": "www.anthropic.com",
+      "effective_depth": 1,
+      "pages_processed": 0,
+      "pages_errors": 0,
+      "pages_skipped": 1,
+      "elapsed_seconds": 0.502,
+      "pages": [
+        {
+          "url": "https://www.anthropic.com/news/how-anthropic-teams-use-claude-code",
+          "depth": 0,
+          "status": "skipped",
+          "http_status": null,
+          "content_bytes": null,
+          "md_bytes": null,
+          "output_path": null,
+          "elapsed_seconds": 0.0,
+          "error": {
+            "type": "cache",
+            "message": "output already exists"
+          },
+          "meta": null,
+          "cache_used": false
+        }
+      ]
+    },
+    {
+      "start_url": "https://minusx.ai/blog/decoding-claude-code/",
+      "mode": "site",
+      "root_domain": "minusx.ai",
+      "effective_depth": 3,
+      "pages_processed": 1,
+      "pages_errors": 0,
+      "pages_skipped": 0,
+      "elapsed_seconds": 1.037,
+      "pages": [
+        {
+          "url": "https://minusx.ai/blog/decoding-claude-code/",
+          "depth": 0,
+          "status": "ok",
+          "http_status": 200,
+          "content_bytes": 164813,
+          "md_bytes": 18034,
+          "output_path": "outputs/minusx-ai/blog_decoding-claude-code.md",
+          "elapsed_seconds": 0.489,
+          "error": null,
+          "meta": {
+            "title": "Minusx | What makes Claude Code so damn good (and how to recreate that magic in your agent)!?",
+            "meta_description": "Claude Code is the most delightful AI agent/workflow I have used so far.  Not only does it make targeted edits or vibe coding throwaway tools less annoying, ..."
+          },
+          "cache_used": false
+        }
+      ]
+    }
+  ],
+  "finished_at": "2025-09-30T19:25:05-04:00",
+  "total_elapsed_seconds": 9.6
+}

@@ -1,16 +1,15 @@
 version: 1
+
 globals:
-  website_depth_max: 3
+  website_depth_max: 3          # default for all sites unless overridden
   output_dir: "outputs"
   logs_dir: "log"
-  cache_dir: ".cache"           # NEW
-  user_agent: "web-html2md/1.1 (+you@example.com)"
+  cache_dir: ".cache"
+  user_agent: "web-html2md/1.2 (+you@example.com)"
   timeout_seconds: 20
   request_delay_seconds: 0.5
   max_pages_per_site: 1000
   same_domain_only: true
-
-  # NEW: default is ROBOTS_FLAG (False) unless you flip here
   respect_robots_txt: false
 
   include_url_patterns: []
@@ -31,16 +30,32 @@ globals:
 
 targets:
   pages: []
+
+  # You can mix strings (use global depth) and objects (override depth)
+  sites:
+    # uses global depth=3
+    - "https://10xdevelopers.dev/structured/"
+
+    # explicit override: depth=1
+    - url: "https://medium.com/@takafumi.endo/prompt-requirements-document-prd-a-new-concept-for-the-vibe-coding-era-0fb7bf"
+      website_depth_max: 1
+
+
+targets:
+  pages: []
   sites:
     - "https://nikiforovall.blog/productivity/2025/06/13/claude-code-rules.html"
     - "https://www.chatprd.ai/resources/product-docs-and-prd-alternatives"
     - "https://www.chatprd.ai/resources/capabilities-of-ai-agents-product-management"
     - "https://www.chatprd.ai/resources/PRD-for-Claude-Code"
-    - "https://medium.com/@takafumi.endo/prompt-requirements-document-prd-a-new-concept-for-the-vibe-coding-era-0fb7bf"
+    - url: "https://medium.com/@takafumi.endo/prompt-requirements-document-prd-a-new-concept-for-the-vibe-coding-era-0fb7bf"
+      website_depth_max: 1
     - "https://www.siddharthbharath.com/claude-code-the-complete-guide/"
     - "https://makerkit.dev/blog/tutorials/claude-code-best-practices"
     - "From Discovery to PRD: How AI Transformed Our Requirements Process"
     - "https://10xdevelopers.dev/structured/"
-    - "https://ddev.com/blog/claude-code-ai-pr-for-ddev-contributor-training/"
-    - "https://www.anthropic.com/news/how-anthropic-teams-use-claude-code"
+    - url: "https://ddev.com/blog/claude-code-ai-pr-for-ddev-contributor-training/"
+    - website_depth_max: 1
+    - url: "https://www.anthropic.com/news/how-anthropic-teams-use-claude-code"
+      website_depth_max: 1
     - "https://minusx.ai/blog/decoding-claude-code/#appendix"

@@ -140,13 +140,20 @@ class GlobalsConfig:
 @dataclass
 class TargetsConfig:
     pages: List[str] = field(default_factory=list)
-    sites: List[str] = field(default_factory=list)
+    sites: List[SiteTarget] = field(default_factory=list)
+
 
 @dataclass
 class AppConfig:
     version: int = 1
     globals: GlobalsConfig = field(default_factory=GlobalsConfig)
     targets: TargetsConfig = field(default_factory=TargetsConfig)
+
+@dataclass
+class SiteTarget:
+    url: str
+    website_depth_max: Optional[int] = None  # None => use globals.website_depth_max
+
 
 # -------------------- Lightweight cache --------------------
 class Cache:
@@ -415,16 +422,22 @@ class Crawler:
             entry["elapsed_seconds"] = round((entry.get("elapsed_seconds") or 0) + (time.monotonic() - t0), 3)
 
     # --- site crawl ---
-    def crawl_site(self, start_url: str) -> Dict[str, Any]:
+    def crawl_site(self, start_url: str, depth_limit: Optional[int]) -> Dict[str, Any]:
         t0 = time.monotonic()
         start_url = canonicalize_url(start_url)
         root_netloc = urlparse(start_url).netloc
+
+        # effective depth = per-site override if provided, else global
+        effective_depth = (
+            max(0, int(depth_limit))
+            if depth_limit is not None
+            else max(0, self.cfg.globals.website_depth_max)
+        )
 
         visited: Set[str] = set()
         q: deque[Tuple[str, int]] = deque([(start_url, 0)])
         pages: List[Dict[str, Any]] = []
 
-        max_depth = max(0, self.cfg.globals.website_depth_max)
         max_pages = max(1, self.cfg.globals.max_pages_per_site)
 
         while q and len(pages) < max_pages:
@@ -445,10 +458,11 @@ class Crawler:
 
             time.sleep(self.cfg.globals.request_delay_seconds)
 
-            if page["status"] in ("ok", "skipped", "dry-run") and depth < max_depth and not self.dry_run:
-                # discover children only if (a) not dry-run, (b) we actually fetched HTML
+            # discover children only if within depth AND not in dry-run mode
+            if page["status"] in ("ok", "skipped", "dry-run") and depth < effective_depth and not self.dry_run:
                 if page.get("http_status") == 200 and not page.get("error"):
-                    resp, _, _ = self.fetch(url)  # cheap re-fetch for link graph; small overhead
+                    # re-fetch for link discovery (simple + robust)
+                    resp, _, _ = self.fetch(url)
                     if resp and resp.status_code == 200 and is_probably_html(resp):
                         for child in find_links(resp.content, url):
                             if child not in visited:
@@ -458,6 +472,7 @@ class Crawler:
             "start_url": start_url,
             "mode": "site",
             "root_domain": root_netloc,
+            "effective_depth": effective_depth,
             "pages_processed": sum(1 for p in pages if p["status"] == "ok"),
             "pages_errors": sum(1 for p in pages if p["status"] == "error"),
             "pages_skipped": sum(1 for p in pages if p["status"] in ("skipped", "dry-run")),
@@ -465,11 +480,13 @@ class Crawler:
             "pages": pages,
         }
 
+
     # --- run / report ---
     def run(self) -> Tuple[str, str]:
         t0 = time.monotonic()
         runs: List[Dict[str, Any]] = []
 
+        # single pages
         for u in self.cfg.targets.pages:
             u = canonicalize_url(u)
             entry = {"start_url": u, "mode": "page", "pages": [self.process_page(u, 0)]}
@@ -480,14 +497,15 @@ class Crawler:
             runs.append(entry)
             time.sleep(self.cfg.globals.request_delay_seconds)
 
-        for u in self.cfg.targets.sites:
-            runs.append(self.crawl_site(u))
+        # sites with per-site depth overrides
+        for site in self.cfg.targets.sites:
+            runs.append(self.crawl_site(site.url, site.website_depth_max))
 
         self.run_log.update(
             {"runs": runs, "finished_at": now_iso(), "total_elapsed_seconds": round(time.monotonic() - t0, 3)}
         )
 
-        # Always write logs (even in dry-run) so users can inspect plan.
+        # write logs and report (even in dry-run)
         with open(self.log_path, "w", encoding="utf-8") as f:
             json.dump(self.run_log, f, indent=2, ensure_ascii=False)
         self._write_report_markdown()
@@ -496,13 +514,24 @@ class Crawler:
         print(f"==> Report : {self.report_path}")
         return self.log_path, self.report_path
 
+
     def _write_report_markdown(self) -> None:
-        lines = []
-        lines += [f"# web-html2md report", "", f"- Started:  {self.run_log['started_at']}",
-                  f"- Finished: {self.run_log.get('finished_at')}",
-                  f"- Total elapsed: {self.run_log.get('total_elapsed_seconds')}s", ""]
+        lines: List[str] = []
+        lines.append("# web-html2md report")
+        lines.append("")
+        lines.append(f"- Started:  {self.run_log['started_at']}")
+        lines.append(f"- Finished: {self.run_log.get('finished_at')}")
+        lines.append(f"- Total elapsed: {self.run_log.get('total_elapsed_seconds')}s")
+        lines.append("")
+
         for run in self.run_log["runs"]:
-            lines.append(f"## Target: {run['start_url']}  ({run['mode']})")
+            if run["mode"] == "site":
+                lines.append(
+                    f"## Target: {run['start_url']}  ({run['mode']})  — depth used: {run.get('effective_depth', '?')}"
+                )
+            else:
+                lines.append(f"## Target: {run['start_url']}  ({run['mode']})")
+
             lines.append(
                 f"- OK: {run['pages_processed']} | Skipped: {run['pages_skipped']} | Errors: {run['pages_errors']} | Elapsed: {run['elapsed_seconds']}s"
             )
@@ -515,11 +544,16 @@ class Crawler:
                 md_b = p.get("md_bytes") or 0
                 err = ""
                 if p["status"] == "error" and p.get("error"):
-                    et, em = p["error"].get("type"), p["error"].get("message")
+                    et = p["error"].get("type")
+                    em = p["error"].get("message")
                     err = f"{et}: {em}" if (et or em) else "error"
                 out = p.get("output_path") or ""
-                lines.append(f"| {p.get('depth','')} | {p.get('http_status') or ''} | {html_b} → {md_b} | {title} | {out} | {p['status']} | {err} |")
+                lines.append(
+                    f"| {p.get('depth', '')} | {p.get('http_status') or ''} | {html_b} → {md_b} | {title} | {out} | {p['status']} | {err} |"
+                )
             lines.append("")
+
+        ensure_dir(os.path.dirname(self.report_path))
         with open(self.report_path, "w", encoding="utf-8") as f:
             f.write("\n".join(lines))
 
@@ -527,10 +561,12 @@ class Crawler:
 def load_config(path: str) -> AppConfig:
     with open(path, "r", encoding="utf-8") as f:
         raw = yaml.safe_load(f) or {}
+
     graw = raw.get("globals") or {}
     mraw = graw.get("markdown") or {}
     traw = raw.get("targets") or {}
 
+    # --- Markdown options ---
     m = MarkdownOptions(
         parser=mraw.get("parser", "lxml"),
         heading_style=mraw.get("heading_style", "atx"),
@@ -544,6 +580,8 @@ def load_config(path: str) -> AppConfig:
         wrap=bool(mraw.get("wrap", False)),
         wrap_width=int(mraw.get("wrap_width", 100)),
     )
+
+    # --- Globals ---
     g = GlobalsConfig(
         website_depth_max=int(graw.get("website_depth_max", 3)),
         output_dir=graw.get("output_dir", "outputs"),
@@ -554,14 +592,42 @@ def load_config(path: str) -> AppConfig:
         request_delay_seconds=float(graw.get("request_delay_seconds", 0.5)),
         max_pages_per_site=int(graw.get("max_pages_per_site", 1000)),
         same_domain_only=bool(graw.get("same_domain_only", True)),
-        # precedence: CLI override -> config -> ROBOTS_FLAG default
         respect_robots_txt=bool(graw.get("respect_robots_txt", ROBOTS_FLAG)),
         include_url_patterns=list(graw.get("include_url_patterns") or []),
         disallowed_url_patterns=list(graw.get("disallowed_url_patterns") or []),
         markdown=m,
     )
-    t = TargetsConfig(pages=list(traw.get("pages") or []), sites=list(traw.get("sites") or []))
-    return AppConfig(version=int(raw.get("version", 1)), globals=g, targets=t)
+
+    # --- Targets: normalize `sites` to List[SiteTarget] (backwards-compatible) ---
+    sites_raw = list((traw.get("sites") or []))
+    sites: List[SiteTarget] = []
+    for item in sites_raw:
+        if isinstance(item, str):
+            sites.append(SiteTarget(url=item, website_depth_max=None))
+        elif isinstance(item, dict):
+            url = item.get("url")
+            if not url:
+                continue  # or raise ValueError("site entry missing 'url'")
+            depth = item.get("website_depth_max", None)
+            sites.append(
+                SiteTarget(
+                    url=url,
+                    website_depth_max=int(depth) if depth is not None else None,
+                )
+            )
+        # silently ignore unknown types
+
+    t = TargetsConfig(
+        pages=list(traw.get("pages") or []),
+        sites=sites,
+    )
+
+    return AppConfig(
+        version=int(raw.get("version", 1)),
+        globals=g,
+        targets=t,
+    )
+
 
 def parse_args() -> argparse.Namespace:
     ap = argparse.ArgumentParser(description="Convert web pages/sites to Markdown files.")
